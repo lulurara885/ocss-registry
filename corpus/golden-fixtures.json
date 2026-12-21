@@ -1,0 +1,195 @@
+{
+  "corpus_version": "1.0.0",
+  "last_updated": "2026-12-19",
+  "fixtures": [
+    {
+      "rule_id": "OCSS-BC-001",
+      "ecosystem": "shopify_payments",
+      "input_type": "csv_snippet",
+      "sample": "Type=charge 100.00 fee 3.20 + Type=payout 96.80",
+      "expected_invariant": "computed_net_cents == 9680 (payout row excluded from sum)"
+    },
+    {
+      "rule_id": "OCSS-BC-002",
+      "ecosystem": "shopify_payments",
+      "input_type": "csv_snippet",
+      "sample": "PO-1 has EUR charge row + USD Shop Cash credit row",
+      "expected_invariant": "alert == CURRENCY_MISMATCH"
+    },
+    {
+      "rule_id": "OCSS-BC-003",
+      "ecosystem": "amazon_v2",
+      "input_type": "tsv_snippet",
+      "sample": "EU TSV amount '95,00' and fee '-14,25'",
+      "expected_invariant": "net_cents == 8075"
+    },
+    {
+      "rule_id": "OCSS-BC-004",
+      "ecosystem": "tiktok_shop",
+      "input_type": "xlsx_5sheet",
+      "sample": "Order details sheet: Gross 300.00, Affiliate commission -54.00",
+      "expected_invariant": "account_406_debit_cents == 5400"
+    },
+    {
+      "rule_id": "OCSS-BC-005",
+      "ecosystem": "xero_manual_journal",
+      "input_type": "batch_480_lines",
+      "sample": "120 payouts x 4 lines = 480 lines",
+      "expected_invariant": "2 batches (300 + 180 lines), each sum == 0.00, dd/mm/yyyy"
+    },
+    {
+      "rule_id": "OCSS-BC-006",
+      "ecosystem": "xrechnung_3_0",
+      "input_type": "ubl_xml",
+      "sample": "Missing BuyerReference BT-10",
+      "expected_invariant": "preflight_error contains BR-DE-15"
+    },
+    {
+      "rule_id": "OCSS-BC-007",
+      "ecosystem": "xrechnung_3_0",
+      "input_type": "lifecycle_check",
+      "sample": "IssueDate 2027-01-02 >EUR 800k DE issuer",
+      "expected_invariant": "customization_id == xrechnung_3.0 (valid until 2027-07-31)"
+    },
+    {
+      "rule_id": "OCSS-BC-008",
+      "ecosystem": "stripe_balance",
+      "input_type": "csv_snippet",
+      "sample": "Tx dates 2026-11-30 and 2026-12-01 in PO-1",
+      "expected_invariant": "alert == MONTH_STRADDLE"
+    },
+    {
+      "rule_id": "OCSS-BC-009",
+      "ecosystem": "factur_x_fr",
+      "input_type": "metadata_check",
+      "sample": "French domestic B2B invoice without 9-digit SIREN",
+      "expected_invariant": "preflight_error contains FR_MISSING_SIREN"
+    },
+    {
+      "rule_id": "OCSS-BC-010",
+      "ecosystem": "peppol_bis_be",
+      "input_type": "endpoint_check",
+      "sample": "Belgian buyer EndpointID schemeID='9925' without '0208'",
+      "expected_invariant": "alert == BE_PREFER_0208_KBO"
+    },
+    {
+      "rule_id": "OCSS-BC-011",
+      "ecosystem": "etsy_statement",
+      "input_type": "csv_snippet",
+      "sample": "Monthly Statement: Gross 1094.50, Fees -112.44, Labels -44.80, Offsite Ads -128.05",
+      "expected_invariant": "clearing_net_cents == 80921"
+    },
+    {
+      "rule_id": "OCSS-BC-012",
+      "ecosystem": "amazon_v2",
+      "input_type": "csv_preamble",
+      "sample": "7 preamble metadata lines followed by header on line 8",
+      "expected_invariant": "header_row_index == 8"
+    },
+    {
+      "rule_id": "OCSS-BC-013",
+      "ecosystem": "us_1099k_tax",
+      "input_type": "reconciliation_check",
+      "sample": "Gross 3992.77 - Deductible Fees 778.65 == Bank Deposits 3214.12",
+      "expected_invariant": "box1a_gross_cents == 399277 and taxable_net_cents == 321412"
+    },
+    {
+      "rule_id": "OCSS-BC-014",
+      "ecosystem": "poland_ksef",
+      "input_type": "xml_namespace_check",
+      "sample": "KSeF invoice dated 2026-03-01 declaring FA(2) namespace without Podmiot2/JST",
+      "expected_invariant": "preflight_error contains PL_KSEF_FA2_RETIRED"
+    },
+    {
+      "rule_id": "OCSS-BC-015",
+      "ecosystem": "uk_mtd_itsa",
+      "input_type": "threshold_schedule_check",
+      "sample": "UK sole trader gross income GBP 52,000 in 2026-27 tax year",
+      "expected_invariant": "mtd_mandatory == true and next_quarterly_deadlines == ['2026-08-07','2026-11-07','2027-02-07','2027-05-07']"
+    },
+    {
+      "rule_id": "OCSS-BC-016",
+      "ecosystem": "korea_hometax_etax",
+      "input_type": "deadline_penalty_check",
+      "sample": "KR individual >=80M KRW issuing Nov supply invoice on Dec 15 (past Dec 10)",
+      "expected_invariant": "penalty_code == KR_LATE_ISSUANCE_1PCT"
+    },
+    {
+      "rule_id": "OCSS-BC-017",
+      "ecosystem": "japan_qis_invoice",
+      "input_type": "tax_credit_check",
+      "sample": "JP unregistered supplier invoice dated 2026-11-01 (JPY 1,100,000 incl. 10% JCT)",
+      "expected_invariant": "transitional_credit_rate == 0.70 and annual_cap_jpy == 100000000"
+    },
+    {
+      "rule_id": "OCSS-BC-018",
+      "ecosystem": "australia_ato_bas",
+      "input_type": "bas_due_date_check",
+      "sample": "AU seller GST turnover AUD 450,000, Q2 (Oct-Dec 2026)",
+      "expected_invariant": "bas_due_date == '2027-02-28'"
+    },
+    {
+      "rule_id": "OCSS-BC-019",
+      "ecosystem": "italy_fatturapa_sdi",
+      "input_type": "sdi_schema_check",
+      "sample": "IT FatturaPA XML dated 2026-06-01 declaring v1.8 schema",
+      "expected_invariant": "preflight_error contains IT_FATTURAPA_PRE_1_9_1_REJECTED"
+    },
+    {
+      "rule_id": "OCSS-BC-020",
+      "ecosystem": "singapore_invoicenow_gst",
+      "input_type": "gst_phase_check",
+      "sample": "SG company applying for voluntary GST on 2026-05-01 without InvoiceNow Peppol ID",
+      "expected_invariant": "preflight_error contains SG_INVOICENOW_REQUIRED"
+    },
+    {
+      "rule_id": "OCSS-BC-021",
+      "ecosystem": "malaysia_lhdn_myinvois",
+      "input_type": "myinvois_rule_check",
+      "sample": "MY turnover RM 4.5M issuing consolidated e-invoice for RM 12,500 transaction, 80h after validation",
+      "expected_invariant": "preflight_errors contain MY_INDIVIDUAL_OVER_10K and MY_72H_LOCKED"
+    },
+    {
+      "rule_id": "OCSS-BC-022",
+      "ecosystem": "brazil_nfe_ibs_cbs",
+      "input_type": "nfe_ibs_cbs_check",
+      "sample": "BR CRT 3 NF-e dated 2027-01-05 with has_ibscbs_group=true but stale 2026 cbs_rate_pct=0.9",
+      "expected_invariant": "preflight_error contains BR_2027_CBS_RATE_MISMATCH (expected 10.4%)"
+    },
+    {
+      "rule_id": "OCSS-BC-023",
+      "ecosystem": "mexico_sat_cfdi_40",
+      "input_type": "cfdi_cancellation_check",
+      "sample": "MX persona_moral cancelling 2026 CFDI (MXN 5,000) on 2027-04-15 (past Mar 31 deadline)",
+      "expected_invariant": "preflight_error contains MX_CFDI_CANCEL_DEADLINE_EXCEEDED"
+    },
+    {
+      "rule_id": "OCSS-BC-024",
+      "ecosystem": "canada_cra_gst_hst",
+      "input_type": "gst_hst_rate_threshold_check",
+      "sample": "CA Nova Scotia (NS) sale charging outdated 15% HST with single_quarter_cad=35000",
+      "expected_invariant": "preflight_error contains CA_NS_HST_RATE_OUTDATED_14PCT and registration_required == true"
+    },
+    {
+      "rule_id": "OCSS-BC-025",
+      "ecosystem": "india_gst_einvoice_irp",
+      "input_type": "irp_30day_check",
+      "sample": "IN B2B invoice from INR 15 Cr AATO supplier reported 34 days after document date",
+      "expected_invariant": "preflight_error contains IN_IRP_30DAY_LIMIT_EXCEEDED"
+    },
+    {
+      "rule_id": "OCSS-BC-026",
+      "ecosystem": "saudi_zatca_fatoora_p2",
+      "input_type": "zatca_phase2_check",
+      "sample": "SA Wave 25 taxpayer (SAR 220,000 revenue) on 2027-02-05 reporting B2C invoice 30 hours late",
+      "expected_invariant": "preflight_error contains SA_ZATCA_B2C_24H_OVERDUE"
+    },
+    {
+      "rule_id": "OCSS-BC-027",
+      "ecosystem": "spain_aeat_verifactu",
+      "input_type": "verifactu_sif_check",
+      "sample": "ES corporate taxpayer issuing invoice on 2027-01-05 without hash-chain/QR (non-Basque)",
+      "expected_invariant": "preflight_error contains ES_VERIFACTU_NONCOMPLIANT_SIF"
+    }
+  ]
+}

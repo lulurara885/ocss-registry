@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ocss.openstandard.dev/schemas/v0.1/ocss-settlement.schema.json",
+  "title": "Open Commerce Settlement Standard (OCSS) v0.1",
+  "description": "Canonical, integer-cents double-entry representation of e-commerce gateway settlements for deterministic accounting & AI agent verification.",
+  "type": "object",
+  "required": [
+    "ocss_version",
+    "gateway",
+    "payout_id",
+    "payout_date",
+    "currency",
+    "gross_sales_cents",
+    "refunds_cents",
+    "platform_fees_cents",
+    "affiliate_commission_cents",
+    "shipping_fbt_cents",
+    "chargebacks_cents",
+    "reserve_cents",
+    "adjustments_cents",
+    "computed_net_cents",
+    "reported_net_cents",
+    "reconciliation_diff_cents",
+    "balanced",
+    "triggered_rule_ids"
+  ],
+  "properties": {
+    "ocss_version": { "type": "string", "const": "0.1.0" },
+    "gateway": {
+      "type": "string",
+      "enum": ["shopify_payments", "amazon_v2", "tiktok_shop", "stripe_balance", "paypal_activity"]
+    },
+    "payout_id": { "type": "string", "minLength": 1 },
+    "payout_date": { "type": "string", "pattern": "^(\\d{4}-\\d{2}-\\d{2}|UNKNOWN)$" },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "gross_sales_cents": { "type": "integer" },
+    "refunds_cents": { "type": "integer" },
+    "platform_fees_cents": { "type": "integer" },
+    "affiliate_commission_cents": { "type": "integer" },
+    "shipping_fbt_cents": { "type": "integer" },
+    "chargebacks_cents": { "type": "integer" },
+    "reserve_cents": { "type": "integer" },
+    "adjustments_cents": { "type": "integer" },
+    "computed_net_cents": { "type": "integer" },
+    "reported_net_cents": { "type": "integer" },
+    "reconciliation_diff_cents": { "type": "integer" },
+    "balanced": { "type": "boolean" },
+    "triggered_rule_ids": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^OCSS-BC-\\d{3}$" }
+    }
+  },
+  "additionalProperties": false
+}

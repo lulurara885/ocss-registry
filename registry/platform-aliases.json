@@ -1,0 +1,76 @@
+{
+  "registry_version": "0.1.0",
+  "last_updated": "2026-12-19",
+  "ecosystems": {
+    "shopify_payments": {
+      "file_formats": ["csv"],
+      "payout_summary_headers": ["Payout Date", "Status", "Charges", "Refunds", "Adjustments", "Marketplace Sales Tax", "Advances", "Reserved Funds", "Fees", "Retried Amount", "Total", "Currency", "Bank Reference"],
+      "transaction_headers_aliases": {
+        "payout_id": ["payout id", "payout_id"],
+        "payout_date": ["payout date", "payout_date"],
+        "tx_date": ["transaction date", "date"],
+        "tx_type": ["type"],
+        "gross": ["amount"],
+        "fee": ["fee"],
+        "net": ["net"],
+        "currency": ["currency"]
+      }
+    },
+    "amazon_v2": {
+      "file_formats": ["tsv", "txt", "csv"],
+      "decimal_locales": ["US_DOT", "EU_COMMA"],
+      "transaction_headers_aliases": {
+        "payout_id": ["settlement-id"],
+        "payout_date": ["deposit-date"],
+        "amount_type": ["amount-type"],
+        "amount_description": ["amount-description"],
+        "amount": ["amount"],
+        "total_amount": ["total-amount"],
+        "currency": ["currency"]
+      }
+    },
+    "tiktok_shop": {
+      "file_formats": ["xlsx", "csv"],
+      "preferred_sheet": "Order details",
+      "transaction_headers_aliases": {
+        "payout_id": ["statement id", "settlement id"],
+        "payout_date": ["statement date", "settlement date", "order settled time"],
+        "gross": ["gross sales", "subtotal before discounts"],
+        "refund": ["refund subtotal", "customer refund"],
+        "platform_fee": ["tiktok shop commission fee", "referral fee", "platform commission", "payment processing fee", "transaction fee"],
+        "affiliate_commission": ["affiliate commission", "creator commission", "affiliate partner commission"],
+        "shipping_fbt": ["fbt fulfillment fee", "seller shipping fee", "shipping fee"],
+        "reported_net": ["total settlement amount"]
+      }
+    },
+    "stripe_balance": {
+      "file_formats": ["csv"],
+      "transaction_headers_aliases": {
+        "payout_id": ["automatic payout id", "payout_id"],
+        "payout_date": ["automatic payout effective at (utc)", "available_on"],
+        "tx_type": ["reporting category", "type"],
+        "gross": ["gross", "amount"],
+        "fee": ["fee"],
+        "net": ["net"],
+        "currency": ["currency"]
+      }
+    },
+    "paypal_activity": {
+      "file_formats": ["csv"],
+      "transaction_headers_aliases": {
+        "tx_date": ["date"],
+        "tx_type": ["type"],
+        "gross": ["gross"],
+        "fee": ["fee"],
+        "net": ["net"],
+        "currency": ["currency"]
+      }
+    },
+    "xrechnung_3_0": {
+      "file_formats": ["xml"],
+      "customization_id": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+      "valid_until": "2027-07-31",
+      "next_version_watch": "XRechnung 4.0 (Vorversion 2026-09-15, final expected Spring 2027)"
+    }
+  }
+}

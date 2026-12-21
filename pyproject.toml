@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ocss-registry"
+version = "1.0.0"
+description = "Open Commerce Settlement & E-Invoicing Standard Registry — verified breaking-change rules, 18-region preflight validator, and zero-dep MCP server."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.9"
+keywords = ["ecommerce", "settlement", "e-invoicing", "mcp", "xrechnung", "peppol", "ksef", "invoicenow", "myinvois"]
+dependencies = []
+
+[project.scripts]
+ocss-query = "cli.ocss_query:main"
+ocss-mcp = "mcp.ocss_mcp_server:main"

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.lulurara885/ocss-mcp",
+  "title": "OCSS Registry MCP Server",
+  "description": "Zero-dependency MCP server exposing 27 source-verified e-commerce settlement & global e-invoicing breaking-change rules, 18 executable pre-flight validators, and multi-phase 2027-2028 regulatory cliff detection.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/lulurara885/ocss-registry",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "ocss-registry",
+      "version": "1.0.0",
+      "runtimeHint": "python3",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
