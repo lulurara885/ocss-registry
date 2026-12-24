@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://lulurara885.github.io/ocss-registry/sitemap.xml
