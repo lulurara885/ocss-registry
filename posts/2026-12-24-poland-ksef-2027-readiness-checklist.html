@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poland KSeF 2027-01-01 &amp; Art. 108g: Engineering Pitfalls for FA(3) and B2B Payment Validation | OCSS Registry Notes</title>
+  <meta name="description" content="A technical breakdown of Poland KSeF 2027-01-01 full VAT-payer obligations, Art. 108g B2B bank transfer KSeF number validation pitfalls, and deterministic pre-flight e-invoicing validation using ocss-registry v1.0.0.">
+  <link rel="canonical" href="https://lulurara885.github.io/ocss-registry/posts/2026-12-24-poland-ksef-2027-readiness-checklist.html">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.7; color: #1f2937; }
+    a { color: #2563eb; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header { border-bottom: 1px solid #e5e7eb; padding-bottom: 16px; margin-bottom: 28px; }
+    .meta { color: #6b7280; font-size: 0.9rem; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    pre { background: #111827; color: #f9fafb; padding: 16px; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; padding: 0; }
+    footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 0.9rem; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header>
+    <p><a href="https://lulurara885.github.io/ocss-registry/">&larr; All OCSS Technical Notes</a></p>
+    <h1>Poland KSeF 2027-01-01 &amp; Art. 108g: Engineering Pitfalls for FA(3) and B2B Payment Validation</h1>
+    <p class="meta">Published 2026-12-24 &middot; <a href="https://github.com/lulurara885/ocss-registry">GitHub: lulurara885/ocss-registry</a></p>
+  </header>
+  <main>
+    <h3>Why 2027-01-01 Matters for ERP and Payment Engineering Teams</h3>
+<p>For teams building ERPs, billing pipelines, and corporate treasury integrations, <strong>Poland KSeF</strong> compliance is no longer an isolated XML serialization task. By <strong>2027-01-01</strong>, the full VAT-payer obligation extends mandatory structured e-invoicing to the remaining exempted taxpayer tier, paired with enforcement of <strong>Art. 108g</strong> of the Polish VAT Act for B2B bank transfers.</p>
+<p>Under Art. 108g, payments settled between active VAT taxpayers for KSeF-issued invoices—including standard transfers and split-payment (MPP) transactions—must include the KSeF invoice identifier (or collective payment identifier) in the payment title. This couples <strong>FA(3)</strong> invoice generation directly to accounts payable (AP) payment initiation and bank file serialization (such as Elixir or ISO 20022 <code>pain.001</code>). If billing and treasury pipelines remain decoupled, missing or malformed KSeF references at payment execution time will stall settlement batches or create audit exposure.</p>
+<h3>Concrete Technical Validation Pitfalls</h3>
+<p>Engineering teams implementing FA(3) and Art. 108g validation routinely encounter four production failure modes:</p>
+<p>1. <strong>FA(3) Structural and Semantic Drift:</strong> Passing basic XSD schema checks is not enough. Legacy FA(2) mappings frequently break on FA(3) conditional rules governing invoice subtypes, correction references (<code>NrKSeF</code> vs. external numbers), currency conversions, and VAT rate or exemption consistency.</p>
+<p>2. <strong>KSeF Identifier Formatting and Checksum Errors:</strong> A valid KSeF number follows a strict fixed-segment layout (taxpayer NIP, submission date, technical sequence, and checksum). Accepting unvalidated strings from OCR pipelines, vendor PDFs, or manual AP entry leads to downstream bank-transfer rejections.</p>
+<p>3. <strong>Remittance Field Truncation:</strong> Banking rails and payment gateways enforce hard character limits on remittance strings (commonly 140 characters in standard payment titles). Prepending free-text invoice descriptions before the KSeF identifier can silently truncate the identifier during clearing serialization.</p>
+<p>4. <strong>Offline Mode and State-Machine Gaps:</strong> Invoices issued during KSeF downtime (<code>offline24</code> or contingency workflows) may enter AP queues before a KSeF number is returned, requiring explicit state-machine gating so payment batches do not execute prior to KSeF synchronization.</p>
+<h3>Deterministic Pre-Flight Validation with <code>ocss-registry</code> v1.0.0</h3>
+<p>Relying on ad-hoc regexes or probabilistic LLM prompts for compliance checks introduces silent regressions. <a href="https://github.com/lulurara885/ocss-registry" rel="noopener"><code>ocss-registry</code> v1.0.0</a> is an open-source, deterministic e-invoicing compliance registry and Model Context Protocol (MCP) server built for CI/CD pipelines and <strong>MCP compliance</strong> workflows.</p>
+<p>Rather than guessing from unverified context, <code>ocss-registry</code> v1.0.0 provides a versioned baseline covering <strong>21 jurisdictions</strong>, <strong>27 rules</strong>, <strong>27 test fixtures</strong>, <strong>24 regulatory milestones</strong>, <strong>18 executable validators</strong>, <strong>5 deterministic MCP tools</strong>, and a <strong>6-entry SHA-256 provenance ledger</strong>.</p>
+<p>Engineering teams can integrate it to:</p>
+<ul>
+<li>Query structured Poland KSeF regulatory milestones (including the 2027-01-01 full obligation cutoff) alongside 20 other jurisdictions.</li>
+<li>Run deterministic <strong>e-invoicing validation</strong> pre-flight checks using executable validators and reproducible test fixtures before invoices or B2B payment batches reach production.</li>
+<li>Expose verifiable compliance checks to coding agents and ERP middleware through the 5 deterministic MCP tools backed by SHA-256 provenance tracking.</li>
+</ul>
+<p>Explore the rules, fixtures, and MCP server implementation at <a href="https://github.com/lulurara885/ocss-registry" rel="noopener">https://github.com/lulurara885/ocss-registry</a>.</p>
+  </main>
+  <footer>
+    <p>Published automatically for <a href="https://github.com/lulurara885/ocss-registry">OCSS Registry (v1.0.0)</a> &mdash; Open-source deterministic e-invoicing compliance registry &amp; MCP server.</p>
+  </footer>
+</body>
+</html>
