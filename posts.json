@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-26T13:20:32Z",
+  "updated_utc": "2026-12-26T14:50:35Z",
   "last_post_utc": "2026-12-26T13:19:48Z",
   "posts": [
     {
@@ -7,7 +7,8 @@
       "title": "Poland KSeF 2027-01-01 & Art. 108g: Engineering Pitfalls for FA(3) and B2B Payment Validation",
       "summary": "A technical breakdown of Poland KSeF 2027-01-01 full VAT-payer obligations, Art. 108g B2B bank transfer KSeF number validation pitfalls, and deterministic pre-flight e-invoicing validation using ocss-registry v1.0.0.",
       "date": "2026-12-24",
-      "path": "posts/2026-12-24-poland-ksef-2027-readiness-checklist.html"
+      "path": "posts/2026-12-24-poland-ksef-2027-readiness-checklist.html",
+      "tag": "Poland · KSeF"
     },
     {
       "slug": "uae-pint-ae-2027-exclusions-and-validation",
