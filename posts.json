@@ -1,0 +1,21 @@
+{
+  "updated_utc": "2026-12-26T13:20:32Z",
+  "last_post_utc": "2026-12-26T13:19:48Z",
+  "posts": [
+    {
+      "slug": "poland-ksef-2027-readiness-checklist",
+      "title": "Poland KSeF 2027-01-01 & Art. 108g: Engineering Pitfalls for FA(3) and B2B Payment Validation",
+      "summary": "A technical breakdown of Poland KSeF 2027-01-01 full VAT-payer obligations, Art. 108g B2B bank transfer KSeF number validation pitfalls, and deterministic pre-flight e-invoicing validation using ocss-registry v1.0.0.",
+      "date": "2026-12-24",
+      "path": "posts/2026-12-24-poland-ksef-2027-readiness-checklist.html"
+    },
+    {
+      "slug": "uae-pint-ae-2027-exclusions-and-validation",
+      "tag": "UAE · PINT AE",
+      "title": "UAE PINT AE (2027-01-01) and MD No. 269/2026 Exclusions: Deterministic Pre-Flight Validation",
+      "summary": "Engineering teams targeting the 2027-01-01 UAE PINT AE mandate (>= AED 50M) must enforce Ministerial Decision No. 269 of 2026 e-invoicing exclusions alongside Peppol PINT compliance before dispatch. This note outlines key ERP validation pitfalls and how to run deterministic pre-flight validation with ocss-registry v1.0.0.",
+      "date": "2026-12-26",
+      "path": "posts/2026-12-26-uae-pint-ae-2027-exclusions-and-validation.html"
+    }
+  ]
+}
