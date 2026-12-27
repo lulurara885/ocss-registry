@@ -1,4 +1,6 @@
 # OCSS — Open Commerce Settlement & E-Invoicing Standard Registry (v1.0.0)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-lulurara885-ocss-registry-a35dc257/badge.svg)](https://www.tensorblock.co/mcp/servers/github-lulurara885-ocss-registry-a35dc257)
+
 
 Machine-readable, source-verified breaking-change rules, platform column aliases, 1:1 golden test fixtures, an executable 12-region pre-flight compliance validator, a SHA-256 immutable change ledger, and a zero-dependency **MCP (Model Context Protocol) JSON-RPC 2.0 server** for global e-commerce payouts and B2B e-invoicing compliance.
 
